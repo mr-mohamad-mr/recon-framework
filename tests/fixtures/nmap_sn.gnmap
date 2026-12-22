@@ -1,0 +1,5 @@
+# Nmap 7.94SVN scan initiated as: nmap -sn -oG live_hosts.gnmap 192.0.2.0/29
+Host: 192.0.2.1 ()	Status: Up
+Host: 192.0.2.5 (gw.example.com)	Status: Up
+Host: 192.0.2.1 ()	Status: Up
+# Nmap done -- 8 IP addresses (2 hosts up) scanned in 2.01 seconds

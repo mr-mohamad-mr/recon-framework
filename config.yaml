@@ -1,11 +1,31 @@
-tools:
-  dns_enum: {enabled: true}
-  port_scan: {enabled: true}
-  live_hosts: {enabled: true}
-  protocol_enum: {enabled: true}
-  web_recon: {enabled: true}
-  osint_enum: {enabled: true}
-  code_recon: {enabled: true}
-  fingerprint: {enabled: true}
+# recon-framework configuration. Every key is optional.
+# The profile can be overridden with --profile; active and intrusive also need --authorized.
+profile: passive        # passive | active | intrusive
+timeout: 600            # seconds per external command
+
+modules:                # set enabled: false to switch a module off (see `recon --list-modules`)
+  dns_resolve: {enabled: true}
+  crtsh: {enabled: true}
+  dns_records: {enabled: true}
+  whois: {enabled: true}
+  subfinder: {enabled: true}
+  amass_passive: {enabled: true}
+  theharvester: {enabled: true}
+  shodan_host: {enabled: true}
   leak_scanner: {enabled: true}
-  traffic_sniffer: {enabled: true}
+  gitleaks: {enabled: true}
+  trufflehog: {enabled: true}
+  live_hosts: {enabled: true}
+  nmap_services: {enabled: true}
+  web_fingerprint: {enabled: true}
+  full_port_scan: {enabled: true}
+  masscan: {enabled: true}
+  os_fingerprint: {enabled: true}
+  http_enum: {enabled: true}
+  protocol_enum: {enabled: true}
+
+options:
+  theharvester_sources: crtsh,hackertarget,otx,rapiddns,urlscan
+  nmap_min_rate: 1000   # full_port_scan
+  masscan_rate: 1000    # packets per second; the 1.x default of 10000 could disrupt small networks
+  smtp_wordlist: wordlists/SecLists/Usernames/top-usernames-shortlist.txt

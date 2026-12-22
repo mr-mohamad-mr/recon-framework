@@ -1,0 +1,4 @@
+; <<>> DiG 9.18.28 <<>> +noall +answer example.com MX
+example.com.		300	IN	MX	10 mail.example.com.
+example.com.		300	IN	MX	20 backup-mx.example.com.
+example.com.		300	IN	TXT	"v=spf1 -all"

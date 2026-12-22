@@ -1,0 +1,10 @@
+www.example.com
+API.Example.com
+*.dev.example.com
+www.example.com
+mail.example.com.
+
+example.com
+evil-example.com
+example.com.attacker.net
+notexample.com

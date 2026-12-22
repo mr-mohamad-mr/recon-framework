@@ -1,0 +1,82 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "recon-framework"
+dynamic = ["version"]
+description = "Modular, passive-by-default reconnaissance framework for authorised security testing."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Mamad Mirza" }]
+requires-python = ">=3.10"
+keywords = ["recon", "osint", "security", "bug-bounty", "pentest", "subdomain-enumeration"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Information Technology",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+  "Typing :: Typed",
+]
+dependencies = ["jinja2>=3.1.4", "pyyaml>=6.0.1"]
+
+[project.urls]
+Homepage = "https://github.com/mr-mohamad-mr/recon-framework"
+Issues = "https://github.com/mr-mohamad-mr/recon-framework/issues"
+Changelog = "https://github.com/mr-mohamad-mr/recon-framework/blob/main/CHANGELOG.md"
+
+[project.scripts]
+recon = "recon_framework.cli:main"
+
+[dependency-groups]
+test = ["pytest>=8", "pytest-cov>=5"]
+lint = ["ruff>=0.6", "mypy>=1.11", "types-PyYAML"]
+dev = [{ include-group = "test" }, { include-group = "lint" }]
+
+[tool.hatch.version]
+path = "src/recon_framework/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/recon_framework"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "CHANGELOG.md", "LICENSE", "config.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "src"]
+addopts = "-ra --strict-markers --doctest-modules --import-mode=importlib"
+
+[tool.coverage.run]
+source = ["recon_framework"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 85
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "S", "SIM", "RUF", "C4", "PTH", "PL", "TRY", "N"]
+ignore = ["PLR0913", "PLR2004", "TRY003", "PLR0912", "PLR0915", "PLR0911", "S101", "PLC0415"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "PLR", "PTH", "N"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+packages = ["recon_framework"]
+mypy_path = "src"

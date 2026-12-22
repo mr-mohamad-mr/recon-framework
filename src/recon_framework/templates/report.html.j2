@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+  <title>Recon report: {{ report.target }}</title>
+  <style>
+    :root { --ink:#1f2933; --muted:#616e7c; --line:#d9e2ec; --bg:#f5f7fa; --ok:#2f855a; --warn:#b7791f; --bad:#c53030; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); margin: 0; padding: 2rem; line-height: 1.5; }
+    main { max-width: 1100px; margin: 0 auto; }
+    h1 { margin: 0 0 .25rem; } .meta { color: var(--muted); margin-bottom: 1.5rem; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: .9rem 1rem; }
+    .card b { display: block; font-size: 1.6rem; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); margin-top: .5rem; }
+    th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; font-size: .92rem; }
+    .s-ok { color: var(--ok); } .s-partial, .s-skipped, .s-timeout { color: var(--warn); } .s-failed { color: var(--bad); }
+    details { background: #fff; border: 1px solid var(--line); border-radius: 6px; margin: .5rem 0; padding: .4rem .8rem; }
+    pre { overflow-x: auto; white-space: pre-wrap; word-break: break-word; font-size: .82rem; }
+    code { font-size: .88rem; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Recon report: {{ report.target }}</h1>
+  <div class="meta">Profile <strong>{{ report.profile }}</strong> &middot; {{ report.target_kind }} target &middot;
+    {{ report.started_at }} &rarr; {{ report.finished_at }} UTC &middot; recon-framework {{ report.version }}</div>
+
+  <section class="cards">
+    <div class="card"><b>{{ report.summary.subdomains }}</b>Subdomains</div>
+    <div class="card"><b>{{ report.summary.addresses }}</b>Addresses</div>
+    <div class="card"><b>{{ report.summary.open_ports }}</b>Open ports</div>
+    <div class="card"><b>{{ report.summary.live_hosts }}</b>Live hosts</div>
+    <div class="card"><b>{{ report.summary.secrets }}</b>Secrets (redacted)</div>
+  </section>
+
+  <h2>Modules</h2>
+  <table>
+    <thead><tr><th>Module</th><th>Level</th><th>Status</th><th>Detail</th><th>Time</th></tr></thead>
+    <tbody>
+    {% for m in report.modules %}
+      <tr><td><code>{{ m.name }}</code></td><td>{{ m.level }}</td><td class="s-{{ m.status }}">{{ m.status }}</td><td>{{ m.detail }}</td><td>{{ m.duration_s }}s</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% if report.excluded %}
+  <details><summary>Not run ({{ report.excluded | length }})</summary>
+    <ul>{% for name, why in report.excluded.items() %}<li><code>{{ name }}</code>: {{ why }}</li>{% endfor %}</ul>
+  </details>
+  {% endif %}
+
+  {% if report.findings.subdomains %}
+  <h2>Subdomains</h2>
+  <details open><summary>{{ report.findings.subdomains | length }} in scope</summary>
+    <pre>{{ report.findings.subdomains | join('\n') }}</pre>
+  </details>
+  {% endif %}
+
+  {% if report.findings.addresses %}
+  <h2>Addresses</h2>
+  <pre>{{ report.findings.addresses | join('\n') }}</pre>
+  {% endif %}
+
+  {% if report.findings.open_ports %}
+  <h2>Open ports</h2>
+  <table>
+    <thead><tr><th>Host</th><th>Port</th><th>Service</th><th>Version</th></tr></thead>
+    <tbody>
+    {% for p in report.findings.open_ports %}
+      <tr><td>{{ p.host | default(report.target) }}</td><td>{{ p.port }}/{{ p.proto }}</td><td>{{ p.service }}</td><td>{{ p.version | default('') }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+
+  {% if report.findings.secrets %}
+  <h2>Secrets (redacted)</h2>
+  <table>
+    <thead><tr><th>Tool</th><th>Rule</th><th>File</th><th>Line</th></tr></thead>
+    <tbody>
+    {% for s in report.findings.secrets %}
+      <tr><td>{{ s.tool }}</td><td>{{ s.rule }}</td><td><code>{{ s.file }}</code></td><td>{{ s.line }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+
+  {% if raw_outputs %}
+  <h2>Raw output</h2>
+  {% for name, content in raw_outputs.items() %}
+    <details><summary><code>{{ name }}</code></summary><pre>{{ content }}</pre></details>
+  {% endfor %}
+  {% endif %}
+</main>
+</body>
+</html>

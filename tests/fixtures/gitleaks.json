@@ -1,0 +1,4 @@
+[
+  {"RuleID": "aws-access-token", "File": "config/settings.py", "StartLine": 12, "Secret": "REDACTED", "Match": "REDACTED"},
+  {"RuleID": "github-pat", "File": "scripts/deploy.sh", "StartLine": 3, "Secret": "REDACTED"}
+]

@@ -1,0 +1,15 @@
+# Nmap 7.94SVN scan initiated as: nmap -sV --top-ports 1000 -T3 -oN nmap_services.txt scanme.example.com
+Nmap scan report for scanme.example.com (192.0.2.10)
+Host is up (0.081s latency).
+Not shown: 995 closed tcp ports (conn-refused)
+PORT      STATE    SERVICE    VERSION
+22/tcp    open     ssh        OpenSSH 6.6.1p1 Ubuntu 2ubuntu2.13 (Ubuntu Linux; protocol 2.0)
+25/tcp    filtered smtp
+80/tcp    open     http       Apache httpd 2.4.7 ((Ubuntu))
+9929/tcp  open     nping-echo Nping echo
+31337/tcp open     tcpwrapped
+53/udp    open     domain
+80/tcp    open     http       Apache httpd 2.4.7 ((Ubuntu))
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+# Nmap done at Mon Dec 22 10:00:00 2026 -- 1 IP address (1 host up) scanned in 12.34 seconds

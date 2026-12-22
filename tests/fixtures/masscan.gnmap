@@ -1,0 +1,7 @@
+# Masscan 1.3.2 scan initiated Mon Dec 22 10:00:00 2026
+# Ports scanned: TCP(65535;1-65535) UDP(0;) SCTP(0;) PROTOCOLS(0;)
+Timestamp: 1766397600	Host: 192.0.2.10 ()	Ports: 443/open/tcp//https//
+Timestamp: 1766397601	Host: 192.0.2.10 ()	Ports: 22/open/tcp//ssh//
+Timestamp: 1766397602	Host: 192.0.2.11 ()	Ports: 80/open/tcp//http//
+Timestamp: 1766397603	Host: 192.0.2.10 ()	Ports: 22/open/tcp//ssh//
+# Masscan done at Mon Dec 22 10:00:05 2026

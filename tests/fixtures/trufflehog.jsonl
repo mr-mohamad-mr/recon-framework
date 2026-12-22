@@ -1,0 +1,3 @@
+{"SourceMetadata":{"Data":{"Filesystem":{"file":"app/.env","line":4}}},"DetectorName":"Stripe","Verified":false,"Raw":"sk_live_THIS_MUST_NOT_BE_COPIED"}
+not json
+{"unrelated": true}

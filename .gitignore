@@ -1,10 +1,31 @@
-__pycache__/
+# runtime output
 output/
 logs/
 reports/
 tools/
 wordlists/
+*.log
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.coverage
+coverage.xml
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# editors
+.idea/
+.vscode/
+
+# archives
 *.deb
 *.tar.gz
 *.zip
-*.log
